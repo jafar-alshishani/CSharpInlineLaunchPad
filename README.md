@@ -24,7 +24,7 @@ A lightweight Visual Studio extension that brings JetBrains Rider-style inline e
 
 ## Requirements
 
-* Visual Studio 2026 (tested), or Visual Studio 2022 with the integrated Terminal window (installable; not yet tested)
+* Visual Studio 2022 (17.7 or later) or Visual Studio 2026, any edition (Community, Professional, Enterprise)
 * A .NET SDK (.NET 6+), or a .NET Framework 4.x console project
 
 ## Tested on
@@ -35,7 +35,7 @@ A lightweight Visual Studio extension that brings JetBrains Rider-style inline e
 ## Known limitations
 - Open Folder mode (a folder opened without a solution or project) is not supported yet. Open the `.sln`, `.slnx` or `.csproj` file instead.
 * The program runs without the debugger attached, like Ctrl+F5. Use the normal Start Debugging command for breakpoints.
-* Visual Studio 2022 is allowed by the installer but has not been tested at runtime.
+* Visual Studio 2022 17.12 is covered by the build baseline (v1.2.1 fixes the "package did not load correctly" error); please report any remaining issues.
 * Legacy projects with a non-default output folder (for example `bin\x64\Debug`) are not yet supported.
 * Multi-target projects, VB.NET, F# and C++ projects are not yet supported.
 

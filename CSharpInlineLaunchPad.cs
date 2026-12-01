@@ -48,8 +48,16 @@ namespace CSharpInlineLaunchPad
             await this.JoinableTaskFactory
                 .SwitchToMainThreadAsync(cancellationToken);
 
-            await RunCSharpCommand.InitializeAsync(this);
-            await ToggleAutoSaveCommand.InitializeAsync(this);
+            try
+            {
+                await RunCSharpCommand.InitializeAsync(this);
+                await ToggleAutoSaveCommand.InitializeAsync(this);
+            }
+            catch (Exception ex) when (!(ex is OperationCanceledException))
+            {
+                ActivityLog.TryLogError("C# Inline LaunchPad", "Package initialization failed: " + ex);
+                throw;
+            }
         }
 
         #endregion
